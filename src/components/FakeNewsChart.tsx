@@ -88,9 +88,12 @@ export function FakeNewsChart() {
               />
               <Tooltip
                 cursor={{ fill: 'rgba(180, 83, 47, 0.08)' }}
-                formatter={(value, name) => [
+                formatter={(value, name, item) => [
                   Number(value ?? 0).toFixed(3),
-                  name === 'accuracy' ? 'Accuracy' : 'ROC-AUC',
+                  item?.dataKey === 'accuracy' ||
+                  String(name ?? '').toLowerCase() === 'accuracy'
+                    ? 'Accuracy'
+                    : 'ROC-AUC',
                 ]}
                 contentStyle={{
                   backgroundColor: '#F5EFE4',
@@ -181,9 +184,12 @@ export function FakeNewsChart() {
               />
               <Tooltip
                 cursor={{ fill: 'rgba(180, 83, 47, 0.08)' }}
-                formatter={(value, name) => [
+                formatter={(value, name, item) => [
                   Number(value ?? 0).toFixed(3),
-                  name === 'accuracy' ? 'Accuracy' : 'ROC-AUC',
+                  item?.dataKey === 'accuracy' ||
+                  String(name ?? '').toLowerCase() === 'accuracy'
+                    ? 'Accuracy'
+                    : 'ROC-AUC',
                 ]}
                 contentStyle={{
                   backgroundColor: '#F5EFE4',

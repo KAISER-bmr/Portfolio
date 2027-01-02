@@ -94,6 +94,15 @@ export function About() {
             <p className="about-seeking">{ABOUT.seeking}</p>
           </div>
 
+          <div className="about-story">
+            <h4 className="about-story-heading">{ABOUT.storyHeading}</h4>
+            {ABOUT.storyParagraphs.map((paragraph) => (
+              <p className="about-story-paragraph" key={paragraph.slice(0, 24)}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
           <div className="skills-group">
             <p className="kicker">{ABOUT.coreSkillsHeading}</p>
 

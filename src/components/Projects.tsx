@@ -61,6 +61,7 @@ export function Projects() {
             <ProjectPlate
               src={retailPulse.imagePath}
               alt={retailPulse.imageAlt}
+              caption={retailPulse.caption}
               className="plate-retailpulse"
               figureCode="Fig. 02"
               fallbackTitle="RetailPulse — Database to Dashboard"
@@ -169,7 +170,7 @@ export function Projects() {
       {/* 04. Phishing Email Detection — Offset Margin Note + Comparative Matrix */}
       <article className="project-spread">
         <div className="project-row project-row-margin">
-          <aside className="margin-note" aria-label="Phishing study specifications">
+          <aside className="margin-note phishing-aside" aria-label="Phishing study specifications">
             <div>
               <span className="margin-stat tabular">{phishing.datasetSize}</span>
               <span className="margin-stat-label">{phishing.datasetName}</span>
@@ -202,59 +203,59 @@ export function Projects() {
             </div>
           </aside>
 
-          <div>
+          <div className="phishing-head">
             <div className="project-title-row">
               <span className="project-numeral tabular">{phishing.index}</span>
               <p className="kicker">{phishing.kicker}</p>
             </div>
             <h3 className="project-title">{phishing.title}</h3>
             <p className="project-summary">{phishing.summary}</p>
+          </div>
 
-            <div className="matrix-wrap">
-              <p className="kicker">{phishing.matrixTitle}</p>
-              <table className="matrix-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Model family</th>
-                    <th scope="col">03 · Fake news</th>
-                    <th scope="col">04 · Phishing</th>
+          <div className="matrix-wrap phishing-matrix">
+            <p className="kicker">{phishing.matrixTitle}</p>
+            <table className="matrix-table">
+              <thead>
+                <tr>
+                  <th scope="col">Model family</th>
+                  <th scope="col">03 · Fake news</th>
+                  <th scope="col">04 · Phishing</th>
+                </tr>
+              </thead>
+              <tbody>
+                {phishing.matrix.map((row) => (
+                  <tr key={row.model}>
+                    <td>{row.model}</td>
+                    <td>
+                      {row.fakeNews ? (
+                        <span
+                          className="matrix-dot"
+                          role="img"
+                          aria-label="Included in Fake news detection"
+                        />
+                      ) : (
+                        <span className="matrix-dash" aria-label="Not included">
+                          —
+                        </span>
+                      )}
+                    </td>
+                    <td>
+                      {row.phishing ? (
+                        <span
+                          className="matrix-dot"
+                          role="img"
+                          aria-label="Included in Phishing email detection"
+                        />
+                      ) : (
+                        <span className="matrix-dash" aria-label="Not included">
+                          —
+                        </span>
+                      )}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {phishing.matrix.map((row) => (
-                    <tr key={row.model}>
-                      <td>{row.model}</td>
-                      <td>
-                        {row.fakeNews ? (
-                          <span
-                            className="matrix-dot"
-                            role="img"
-                            aria-label="Included in Fake news detection"
-                          />
-                        ) : (
-                          <span className="matrix-dash" aria-label="Not included">
-                            —
-                          </span>
-                        )}
-                      </td>
-                      <td>
-                        {row.phishing ? (
-                          <span
-                            className="matrix-dot"
-                            role="img"
-                            aria-label="Included in Phishing email detection"
-                          />
-                        ) : (
-                          <span className="matrix-dash" aria-label="Not included">
-                            —
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </article>
@@ -266,13 +267,14 @@ export function Projects() {
             <ProjectPlate
               src={olist.imagePath}
               alt={olist.imageAlt}
+              caption={olist.caption}
               className="plate-olist"
               figureCode="Fig. 05"
               fallbackTitle="Olist E-Commerce — Hackathon Dashboard"
               fallbackBody="Collaborative data analytics hackathon project. Built the dashboard interface and contributed to the analysis code."
               fallbackItems={[
-                { value: '8.1%', label: 'late order rate' },
-                { value: '99.441K', label: 'orders' },
+                { value: '8.1%', label: 'late rate' },
+                { value: '96.476K', label: 'delivered orders' },
               ]}
             />
             <figcaption className="caption">{olist.caption}</figcaption>

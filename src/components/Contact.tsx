@@ -30,14 +30,14 @@ export function Contact() {
         <span className="section-meta">{SITE_META.locationLabel}</span>
       </div>
 
-      <div className="editorial-grid">
-        <div className="col-span-6">
+      <div className="contact-grid">
+        <div>
           <h3 className="contact-headline">
             Let&apos;s talk <em>data.</em>
           </h3>
         </div>
 
-        <div className="col-span-6 contact-actions-col">
+        <div className="contact-actions-col">
           <div className="contact-email-row">
             <a
               href={`mailto:${SITE_META.email}`}

@@ -192,12 +192,30 @@ button {
   color: var(--accent);
 }
 
+.masthead-nav-wrap {
+  position: relative;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.masthead-nav-wrap.has-fade-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  background: linear-gradient(to right, rgba(245, 239, 228, 0), var(--paper) 92%);
+  pointer-events: none;
+}
+
 .masthead-nav {
   display: flex;
   align-items: center;
   gap: clamp(0.9rem, 2vw, 1.85rem);
   overflow-x: auto;
   scrollbar-width: none;
+  padding-right: 0.5rem;
 }
 
 .masthead-nav::-webkit-scrollbar {
@@ -422,6 +440,35 @@ button {
   padding-left: 0.85rem;
 }
 
+.about-story {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  max-width: 66ch;
+}
+
+.about-story-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.about-story-paragraph {
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  color: var(--ink);
+  max-width: 66ch;
+}
+
+.about-story-paragraph:last-child {
+  margin-bottom: 0;
+}
+
 /* Roomy wrapping core skills grid — single clean row on wide desktop, wraps cleanly below */
 .skills-group {
   padding-top: 1.4rem;
@@ -573,6 +620,23 @@ button {
 
 .project-row-margin {
   grid-template-columns: minmax(220px, 0.45fr) minmax(0, 1.55fr);
+  grid-template-areas:
+    'aside head'
+    'aside matrix';
+  row-gap: 1.25rem;
+}
+
+.phishing-aside {
+  grid-area: aside;
+}
+
+.phishing-head {
+  grid-area: head;
+}
+
+.phishing-matrix {
+  grid-area: matrix;
+  margin-top: 0.25rem;
 }
 
 .project-title-row {
@@ -672,6 +736,90 @@ button {
   height: 100%;
   object-fit: contain;
   object-position: center center;
+}
+
+.plate-zoom-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.plate-zoom-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+/* Lightbox full-screen zoom viewer */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(24, 21, 19, 0.94);
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 3vw, 2rem);
+  background: var(--ink);
+  border-bottom: 1px solid rgba(245, 239, 228, 0.16);
+  flex-shrink: 0;
+}
+
+.lightbox-caption {
+  font-size: var(--text-label);
+  color: var(--paper);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightbox-close {
+  flex-shrink: 0;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--paper);
+  color: var(--paper);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.75rem);
+  touch-action: pinch-zoom pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #ffffff;
+  touch-action: pinch-zoom pan-x pan-y;
 }
 
 .plate-retailpulse {
@@ -919,6 +1067,16 @@ button {
 
 .compare-badge-right {
   background: var(--accent);
+}
+
+.compare-badge-btn {
+  cursor: zoom-in;
+  transition: opacity 150ms ease;
+}
+
+.compare-badge-btn:hover,
+.compare-badge-btn:focus-visible {
+  opacity: 0.86;
 }
 
 .compare-range {
@@ -1281,9 +1439,9 @@ button {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  column-gap: var(--gutter);
-  row-gap: 1.5rem;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  column-gap: clamp(2rem, 5vw, 5.5rem);
+  row-gap: clamp(1.75rem, 3.5vw, 2.75rem);
   align-items: end;
 }
 
@@ -1422,9 +1580,17 @@ button {
 
   .project-row-media-right,
   .project-row-media-left,
-  .project-row-slider-left,
+  .project-row-slider-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .project-row-margin {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'aside'
+      'matrix';
+    row-gap: 1.5rem;
   }
 
   .olist-note-col {
@@ -1504,7 +1670,11 @@ button {
   }
 
   .skills-grid {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-grid .skill-cell:last-child {
+    grid-column: 1 / -1;
   }
 
   .hero-links-bar {
